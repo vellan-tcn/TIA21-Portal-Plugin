@@ -17,3 +17,6 @@ TiaMcpServer.startup.log
 
 # Throwaway browser/CDP probes
 _tools/
+
+# local scratch
+*.local
