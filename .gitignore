@@ -1,0 +1,16 @@
+node_modules/
+dist/
+bin/
+obj/
+*.log
+*.user
+*.suo
+.vs/
+.DS_Store
+Thumbs.db
+*.ap19
+*.ap20
+*.ap21
+*.s7p
+*.zip
+TiaMcpServer.startup.log

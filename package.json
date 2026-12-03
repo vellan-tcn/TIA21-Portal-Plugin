@@ -1,0 +1,67 @@
+{
+  "name": "dsh-tia-portal-plugin",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Siemens TIA Portal V20/V21 automation for DeepSeek Harness: the TIA Openness MCP server as agent tools, plus TIA operating discipline and SCL/LAD coding skills.",
+  "icon": "assets/icon.png",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/icon.png"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "assets",
+    "skills",
+    "server/src",
+    "screenshots.json",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "siemens",
+    "tia-portal",
+    "openness",
+    "plc",
+    "scl",
+    "lad",
+    "s7-1200",
+    "s7-1500",
+    "mcp"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.5 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "author": "vellan-tcn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vellan-tcn/TIA-Portal-Plugin.git"
+  },
+  "homepage": "https://github.com/vellan-tcn/TIA-Portal-Plugin#readme",
+  "bugs": {
+    "url": "https://github.com/vellan-tcn/TIA-Portal-Plugin/issues"
+  }
+}

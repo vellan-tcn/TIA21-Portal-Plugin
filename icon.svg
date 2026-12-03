@@ -1,0 +1,23 @@
+<svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TIA Portal">
+  <title>TIA Portal</title>
+  <!-- Ladder-logic mark: two power rails, one contact rung, one coil rung.
+       The universal shorthand for a PLC program. -->
+  <g fill="none" stroke="#1f3a5f" stroke-width="2" stroke-linecap="round">
+    <!-- rails -->
+    <line x1="7" y1="7" x2="7" y2="29"/>
+    <line x1="29" y1="7" x2="29" y2="29"/>
+    <!-- rung 1: contact -->
+    <line x1="7" y1="13.5" x2="12" y2="13.5"/>
+    <line x1="12" y1="10.5" x2="12" y2="16.5"/>
+    <line x1="16" y1="10.5" x2="16" y2="16.5"/>
+    <line x1="16" y1="13.5" x2="29" y2="13.5"/>
+    <!-- rung 2: coil -->
+    <line x1="7" y1="22.5" x2="14" y2="22.5"/>
+  </g>
+  <!-- coil, drawn as the open arc pair ladder diagrams use -->
+  <g fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round">
+    <path d="M14 18.5 A4 4 0 0 0 14 26.5"/>
+    <path d="M22 18.5 A4 4 0 0 1 22 26.5"/>
+    <line x1="22" y1="22.5" x2="29" y2="22.5"/>
+  </g>
+</svg>

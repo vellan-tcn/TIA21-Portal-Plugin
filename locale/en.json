@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TIA Portal",
+    "description": "Drive Siemens TIA Portal V20/V21 from the agent: create projects, configure hardware, write SCL/LAD blocks, compile and diagnose, and read PLC values online through the TIA Openness MCP server. Ships the operating discipline and coding skills that keep those operations reversible.",
+    "detail": "docs/DETAIL.md"
+  }
+}

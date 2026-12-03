@@ -1,0 +1,37 @@
+# NOTICE
+
+## Upstream
+
+`server/src/` is derived from **TIA_Portal_Openness_MCP** by
+[bulaofen0036-coder](https://github.com/bulaofen0036-coder/TIA_Portal_Openness_MCP),
+used and redistributed under the MIT License. The upstream project supplies
+the C# TIA Openness engine that this bundle exposes to DeepSeek Harness as MCP
+tools. Its `LICENSE` is reproduced in this repository's `LICENSE` file.
+
+What this repository adds on top of upstream:
+
+- the DeepSeek Harness bundle manifest and Cordis patch (`package.json`,
+  `cordis.patch.yml`, `index.js`), which wire the server up as agent tools;
+- the `tia21-ops` and `tia21-coding` skills, which encode operating discipline
+  and SCL/LAD authoring procedure;
+- display metadata, icon, and documentation.
+
+What it changes in the derived source:
+
+- site-specific values in comments and documentation were replaced with
+  neutral placeholders (`<CPU_PASSWORD>`, `示例项目`, `示例站`, `<USER_HOME>`)
+  so that no customer project name, credential, or author machine path is
+  redistributed. No functional logic was altered by that cleanup.
+
+## Trademarks
+
+Siemens, SIMATIC, TIA Portal, STEP 7, WinCC, S7-1200, S7-1500 and ET 200 are
+trademarks of Siemens AG. This project is not affiliated with, endorsed by, or
+sponsored by Siemens AG. TIA Portal and a valid Openness license must be
+obtained separately from Siemens.
+
+## Not bundled
+
+This repository does not contain Siemens installation media, the Siemens
+`PublicAPI` assemblies, or any Siemens documentation. Those come from a
+licensed TIA Portal installation on the machine that runs the server.

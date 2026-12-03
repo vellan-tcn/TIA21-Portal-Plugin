@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TIA Portal 博途",
+    "description": "通过 TIA Openness MCP 服务，让智能体操控西门子博途 TIA Portal V20/V21：建工程、组态硬件、编写 SCL/LAD 程序块、编译诊断、在线读取 PLC 数值。附带操作纪律与编程技能，保证每一步都可回退。",
+    "detail": "docs/DETAIL.md"
+  }
+}
