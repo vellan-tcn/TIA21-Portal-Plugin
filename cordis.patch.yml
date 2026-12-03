@@ -1,8 +1,8 @@
 # TIA Portal for DeepSeek Harness
 #
 # Two rows:
-#   1. tia-portal-mcp    — the TIA Openness MCP server as agent tools
-#   2. tia-portal        — bundled skills, optional tool-surface trimming,
+#   1. tia21-portal-mcp  — the TIA Openness MCP server as agent tools
+#   2. tia21-portal      — bundled skills, optional tool-surface trimming,
 #                          and optional prompt conventions
 #
 # BEFORE FIRST USE, edit `command` below so it points at your TiaMcpServer.exe.
@@ -10,13 +10,13 @@
 # See docs/DETAIL.md for the build commands.
 
 - insert:
-    - id: tia-portal-mcp
+    - id: tia21-portal-mcp
       name: '@deepseek-ai/dsh-mcp-client'
       config:
         serverName: tiaportal
         transport: stdio
         # REPLACE THIS with the absolute path to your TiaMcpServer.exe.
-        command: 'C:\TIA-Portal-Plugin\TiaMcpServer.exe'
+        command: 'C:\TIA21-Portal-Plugin\TiaMcpServer.exe'
         args:
           # REPLACE THIS with your TIA Portal installation root.
           - '--tia-portal-location'
@@ -29,8 +29,8 @@
         reconnect:
           enabled: true
 
-    - id: tia-portal
-      name: 'dsh-tia-portal-plugin'
+    - id: tia21-portal
+      name: 'dsh-tia21-portal-plugin'
       config:
         skills:
           enabled: true

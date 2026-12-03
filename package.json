@@ -1,5 +1,5 @@
 {
-  "name": "dsh-tia-portal-plugin",
+  "name": "dsh-tia21-portal-plugin",
   "version": "0.1.0",
   "private": false,
   "description": "Siemens TIA Portal V20/V21 automation for DeepSeek Harness: the TIA Openness MCP server as agent tools, plus TIA operating discipline and SCL/LAD coding skills.",
@@ -59,10 +59,10 @@
   "author": "vellan-tcn",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vellan-tcn/TIA-Portal-Plugin.git"
+    "url": "git+https://github.com/vellan-tcn/TIA21-Portal-Plugin.git"
   },
-  "homepage": "https://github.com/vellan-tcn/TIA-Portal-Plugin#readme",
+  "homepage": "https://github.com/vellan-tcn/TIA21-Portal-Plugin#readme",
   "bugs": {
-    "url": "https://github.com/vellan-tcn/TIA-Portal-Plugin/issues"
+    "url": "https://github.com/vellan-tcn/TIA21-Portal-Plugin/issues"
   }
 }

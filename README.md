@@ -30,7 +30,7 @@ The patch ships with placeholder paths. Edit `cordis.patch.yml`:
 
 ```yaml
 - insert:
-    - id: tia-portal-mcp
+    - id: tia21-portal-mcp
       name: '@deepseek-ai/dsh-mcp-client'
       config:
         serverName: tiaportal
@@ -46,7 +46,7 @@ The patch ships with placeholder paths. Edit `cordis.patch.yml`:
 Two things to get right:
 
 1. **`command`** must point at `TiaMcpServer.exe`. Build it (below) or download
-   a prebuilt build from [Releases](https://github.com/vellan-tcn/TIA-Portal-Plugin/releases).
+   a prebuilt build from [Releases](https://github.com/vellan-tcn/TIA21-Portal-Plugin/releases).
 2. **`--tia-portal-location`** must be your TIA Portal install root. The server
    can also discover it from the registry, but that key is missing on some
    installations — passing the path explicitly is the reliable route.
@@ -93,8 +93,8 @@ Full surface is the default. To trade flexibility for prompt budget, set
 `allow` mode in the patch:
 
 ```yaml
-    - id: tia-portal-surface
-      name: 'dsh-tia-portal-plugin'
+    - id: tia21-portal-surface
+      name: 'dsh-tia21-portal-plugin'
       config:
         toolSurface:
           mode: allow

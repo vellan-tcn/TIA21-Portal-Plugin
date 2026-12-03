@@ -25,7 +25,7 @@
 
 ```yaml
 - insert:
-    - id: tia-portal-mcp
+    - id: tia21-portal-mcp
       name: '@deepseek-ai/dsh-mcp-client'
       config:
         serverName: tiaportal
@@ -41,7 +41,7 @@
 两处必须对上：
 
 1. **`command`** 指向 `TiaMcpServer.exe`。自己编译（见下）或从
-   [Releases](https://github.com/vellan-tcn/TIA-Portal-Plugin/releases) 下预编译版。
+   [Releases](https://github.com/vellan-tcn/TIA21-Portal-Plugin/releases) 下预编译版。
 2. **`--tia-portal-location`** 填你的博途安装根目录。服务端也能从注册表自动发现，
    但部分安装缺这个键——显式传路径才稳。
 
@@ -85,8 +85,8 @@ V20 绑定单体的 `Siemens.Engineering.dll`。按你装的版本选。
 默认全量。想用灵活性换提示词预算，在补丁里开 `allow` 模式：
 
 ```yaml
-    - id: tia-portal-surface
-      name: 'dsh-tia-portal-plugin'
+    - id: tia21-portal-surface
+      name: 'dsh-tia21-portal-plugin'
       config:
         toolSurface:
           mode: allow
