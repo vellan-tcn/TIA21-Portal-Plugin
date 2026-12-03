@@ -1,0 +1,32 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install the yaml parser used by the patch checker
+        run: npm install --no-save --no-package-lock yaml@2
+
+      - name: Unit tests
+        run: node --test test/*.test.mjs
+
+      - name: Patch structure
+        run: node scripts/check-patch.mjs
+
+      - name: Display metadata and detail document
+        run: node scripts/check-display.mjs
+
+      - name: Icon renders at the size the plugin list draws
+        run: node scripts/check-icon.mjs
