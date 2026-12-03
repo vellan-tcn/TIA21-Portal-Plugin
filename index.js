@@ -14,6 +14,9 @@
  *
  * Everything defaults to inert: every skill registers, `mode: 'all'` hides
  * nothing, and an empty `conventions` adds no prompt text.
+ *
+ * The decision logic lives in `lib/surface.js` so it can be tested without a
+ * harness. This file only wires it to Cordis.
  */
 
 import { readFile } from 'node:fs/promises'
@@ -22,103 +25,26 @@ import { fileURLToPath } from 'node:url'
 
 import Schema from '@deepseek-ai/schemastery'
 
+import { BUNDLED_SKILLS, parseSkill, resolveToolMask } from './lib/surface.js'
+
 const HERE = dirname(fileURLToPath(import.meta.url))
 const SKILLS_DIR = join(HERE, 'skills')
 
-/** Directory-bundle skills shipped with this package, in catalog order. */
-const BUNDLED_SKILLS = ['tia21-ops', 'tia21-coding']
-
-/** Coarse entry points: bootstrap, project, hardware, and PLC skeleton. */
-const SKELETON_TOOLS = [
-  // L0 — bootstrap, state, reports, self-tests
-  'mcp__tiaportal__Bootstrap',
-  'mcp__tiaportal__GetState',
-  'mcp__tiaportal__GenerateAcceptanceReport',
-  'mcp__tiaportal__GenerateErrorReport',
-  'mcp__tiaportal__RunCapabilitySelfTest',
-  'mcp__tiaportal__RunOnlineMonitoringSafetySelfTest',
-  // Project lifecycle
-  'mcp__tiaportal__Connect',
-  'mcp__tiaportal__Disconnect',
-  'mcp__tiaportal__CreateProject',
-  'mcp__tiaportal__OpenProject',
-  'mcp__tiaportal__OpenProjectWithLogin',
-  'mcp__tiaportal__AttachToOpenProject',
-  'mcp__tiaportal__GetProject',
-  'mcp__tiaportal__GetProjectTree',
-  'mcp__tiaportal__CloseProject',
-  'mcp__tiaportal__SaveProject',
-  'mcp__tiaportal__ScaffoldProject',
-  'mcp__tiaportal__ListPortalProcessProjects',
-  'mcp__tiaportal__EnsureOpennessUserGroup',
-  // Hardware
-  'mcp__tiaportal__SearchHardwareCatalog',
-  'mcp__tiaportal__AddDeviceWithFallback',
-  'mcp__tiaportal__GetDevices',
-  'mcp__tiaportal__ConnectDeviceNodesToProfinetSubnet',
-  // PLC software
-  'mcp__tiaportal__GetSoftwareTree',
-  'mcp__tiaportal__GetSoftwareInfo',
-  'mcp__tiaportal__PlcBuildAndImport',
-  'mcp__tiaportal__ImportType',
-  'mcp__tiaportal__ImportBlock',
-  'mcp__tiaportal__ImportPlcTagTable',
-  'mcp__tiaportal__BatchImportSclSources',
-  'mcp__tiaportal__WritePlcSclSourceFile',
-  'mcp__tiaportal__BuildIoTagTablesOneShot',
-  'mcp__tiaportal__CompileSoftware',
-  'mcp__tiaportal__CompileAndDiagnosePlc',
-  'mcp__tiaportal__ValidateAutomationContext',
-  // Online / download
-  'mcp__tiaportal__CheckDownloadReadiness',
-  'mcp__tiaportal__DownloadToPlc',
-  'mcp__tiaportal__DownloadToPlcFixed',
-  'mcp__tiaportal__GoOnline',
-  'mcp__tiaportal__GoOffline',
-  'mcp__tiaportal__GetOnlineState',
-]
-
-/**
- * Read one directory-bundle skill: its YAML frontmatter plus the body.
- * Returns `undefined` when the file is missing, so a broken bundle degrades
- * to "skill absent" instead of failing activation.
- */
+/** Read one directory-bundle skill, or `undefined` when it is unusable. */
 async function readSkill(name) {
-  const file = join(SKILLS_DIR, name, 'SKILL.md')
   let raw
   try {
-    raw = await readFile(file, 'utf8')
+    raw = await readFile(join(SKILLS_DIR, name, 'SKILL.md'), 'utf8')
   } catch {
     return undefined
   }
 
-  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(raw)
-  if (match === null) return undefined
-
-  const meta = {}
-  for (const line of match[1].split(/\r?\n/)) {
-    const field = /^([A-Za-z_-]+):\s*(.*)$/.exec(line)
-    if (field === null) continue
-    let value = field[2].trim()
-    // Strip one layer of matching quotes; the frontmatter here is flat.
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
-      value = value.slice(1, -1)
-    }
-    meta[field[1]] = value
-  }
-
-  if (typeof meta.name !== 'string' || typeof meta.description !== 'string') {
-    return undefined
-  }
+  const parsed = parseSkill(raw)
+  if (parsed === undefined) return undefined
 
   return {
-    name: meta.name,
-    description: meta.description,
-    ...(typeof meta.whenToUse === 'string' ? { whenToUse: meta.whenToUse } : {}),
-    content: raw.slice(match[0].length),
+    ...parsed,
+    source: 'bundled',
     resourceBase: { kind: 'directory', path: join(SKILLS_DIR, name) },
   }
 }
@@ -173,7 +99,7 @@ export function apply(ctx, config = {}) {
         for (const name of BUNDLED_SKILLS) {
           const skill = await readSkill(name)
           if (skill === undefined || disposed) continue
-          disposers.push(ctx.skills.register({ ...skill, source: 'bundled' }))
+          disposers.push(ctx.skills.register(skill))
         }
       })()
 
@@ -185,12 +111,8 @@ export function apply(ctx, config = {}) {
   }
 
   // 2. Optional tool-surface mask.
-  const surface = config.toolSurface ?? {}
-  const mode = surface.mode ?? 'all'
-  const allow = Array.isArray(surface.allow) ? surface.allow.filter(Boolean) : []
-
-  if (mode === 'allow') {
-    const keep = allow.length > 0 ? allow : SKELETON_TOOLS
+  const keep = resolveToolMask(config.toolSurface)
+  if (keep !== undefined) {
     ctx.effect(() =>
       ctx.on('agent/created', ({ agent }) => {
         const dispose = agent.ctx.tools.restrict({ allow: keep })
@@ -205,7 +127,7 @@ export function apply(ctx, config = {}) {
   if (prompt.enabled !== false && conventions) {
     ctx.effect(() =>
       ctx.systemPrompt.section({
-        name: 'tia-portal-conventions',
+        name: 'tia21-portal-conventions',
         order: 900,
         text: conventions,
       }),

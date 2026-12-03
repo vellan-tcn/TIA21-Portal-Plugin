@@ -13,6 +13,7 @@
   },
   "files": [
     "index.js",
+    "lib",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
@@ -22,9 +23,17 @@
     "screenshots.json",
     "README.md",
     "README.zh.md",
+    "AGENTS.md",
+    "CHANGELOG.md",
     "LICENSE",
     "NOTICE"
   ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-patch.mjs && node scripts/check-display.mjs && node scripts/check-icon.mjs",
+    "verify": "npm run test && npm run check",
+    "icon": "python scripts/render-icon.py"
+  },
   "keywords": [
     "deepseek",
     "harness",
@@ -41,7 +50,8 @@
     "mcp"
   ],
   "engines": {
-    "dsh": ">=0.2.1-rc.5 <0.3.0"
+    "dsh": ">=0.2.1-rc.5 <0.3.0",
+    "node": ">=22"
   },
   "dsh": {
     "bundle": {
