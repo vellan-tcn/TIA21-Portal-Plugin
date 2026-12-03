@@ -1,12 +1,13 @@
 # TIA Portal for DeepSeek Harness
 #
-# Three rows:
-#   1. tia-portal-mcp   — the TIA Openness MCP server as agent tools
-#   2. tia-portal-skills — the two bundled skills (operating discipline + SCL/LAD coding)
-#   3. tia-portal-surface — optional tool-surface trimming and prompt conventions
+# Two rows:
+#   1. tia-portal-mcp    — the TIA Openness MCP server as agent tools
+#   2. tia-portal        — bundled skills, optional tool-surface trimming,
+#                          and optional prompt conventions
 #
-# BEFORE FIRST USE, edit `command` and `--tia-portal-location` below.
-# See docs/DETAIL.md for how to build or download TiaMcpServer.exe.
+# BEFORE FIRST USE, edit `command` below so it points at your TiaMcpServer.exe.
+# Build it from server/src, or download a prebuilt build from Releases.
+# See docs/DETAIL.md for the build commands.
 
 - insert:
     - id: tia-portal-mcp
@@ -14,8 +15,10 @@
       config:
         serverName: tiaportal
         transport: stdio
-        command: 'C:\Program Files\Siemens\Automation\Portal V21\TiaMcpServer.exe'
+        # REPLACE THIS with the absolute path to your TiaMcpServer.exe.
+        command: 'C:\TIA-Portal-Plugin\TiaMcpServer.exe'
         args:
+          # REPLACE THIS with your TIA Portal installation root.
           - '--tia-portal-location'
           - 'C:\Program Files\Siemens\Automation\Portal V21'
           - '--tia-major-version'
@@ -26,17 +29,11 @@
         reconnect:
           enabled: true
 
-    - id: tia-portal-skills
-      name: '@deepseek-ai/dsh-skill-filesystem'
-      config:
-        providerName: tia-portal
-        customSkillDirs:
-          - './skills'
-        watch: true
-
-    - id: tia-portal-surface
+    - id: tia-portal
       name: 'dsh-tia-portal-plugin'
       config:
+        skills:
+          enabled: true
         toolSurface:
           mode: all
           allow: []
