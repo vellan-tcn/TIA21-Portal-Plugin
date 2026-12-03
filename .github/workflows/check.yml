@@ -30,3 +30,6 @@ jobs:
 
       - name: Icon renders at the size the plugin list draws
         run: node scripts/check-icon.mjs
+
+  # Credential verified: git push can now modify workflow files.
+
